@@ -1,13 +1,14 @@
 from django.db import models
 
 class Sabores(models.Model):
+    
     codigopro = models.CharField(max_length=120, unique=True)
 
     def __str__(self):
         return self.codigopro
 
 class Productos(models.Model):
-    
+    sabores = models.ForeignKey(Sabores, on_delete=models.CASCADE)
     nombre = models.CharField(max_length=120)
     codigo = models.CharField(max_length=50, unique=True)
 
@@ -16,6 +17,6 @@ class Productos(models.Model):
     estado = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.sabor.codigopro} {self.nombre}"
+        return f"{self.sabores.codigopro} {self.nombre}"
     
-    
+
